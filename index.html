@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Grammar Notebook</title>
+<meta name="claude:search" content="Курс английской грамматики с объяснениями на русском. Выберите тему, прочитайте правило и примеры, ответьте на вопрос и следите за прогрессом.">
+<style>
+:root{--bg:#fff;--ink:#17202a;--soft:#eef2f6;--a:#2563eb;--ok:#15803d;--no:#dc2626;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12171d;--ink:#e8edf2;--soft:#1e2630;--a:#7aa7ff;--ok:#4ade80;--no:#f87171;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12171d;--ink:#e8edf2;--soft:#1e2630;--a:#7aa7ff;--ok:#4ade80;--no:#f87171;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 18px}h1{font-size:2rem;margin:0}
+progress{width:100%;height:10px;accent-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+button{font:inherit;color:inherit;background:var(--soft);border:2px solid transparent;border-radius:10px;padding:14px;text-align:left;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--a)}
+.done{border-color:var(--ok)}li{margin:6px 0}
+.ans button{display:block;width:100%;margin:8px 0}
+.right{border-color:var(--ok);color:var(--ok)}.wrong{border-color:var(--no);color:var(--no)}
+</style></head><body><main id="m"></main>
+<script>
+const D=[["Основы", "Nouns", "Существительное называет человека, предмет, место или идею. У исчисляемых есть множественное число, у неисчисляемых (water, advice) нет.", "one book, two books;a child, three children;some information", "Choose the correct phrase.", "some advice;an advice;two advices"], ["Основы", "Pronouns", "Местоимения заменяют существительные: I, he, they (кто?), me, him, them (кого?), my/mine (чей?).", "She called him.;This pen is mine.", "Tom and ___ are friends.", "I;me;my"], ["Основы", "Articles", "a/an — один из многих (an перед гласным звуком), the — конкретный. С множественным числом «вообще» артикль не нужен.", "I saw a dog. The dog was big.;an hour, a university;Cats like milk.", "She is ___ honest person.", "an;a;the"], ["Основы", "To be", "am, is, are — настоящее; was, were — прошедшее. Для отрицания добавьте not, для вопроса вынесите глагол вперёд.", "I am a student.;Are you ready?;They weren't home.", "___ your parents at work?", "Are;Is;Do"], ["Основы", "There is, there are", "«Где-то что-то есть»: there is для одного или неисчисляемого, there are для нескольких.", "There is a café here.;There are two keys.", "___ some water in the glass.", "There is;There are;It have"], ["Основы", "Adjectives", "Прилагательные не имеют множественного числа. Сравнение: -er/more, -est/most; good, better, best.", "a tall man;cheaper than;the most useful", "This test is ___ than the last one.", "easier;more easy;easiest"], ["Основы", "Adverbs", "Наречие показывает, как происходит действие. Обычно оканчивается на -ly; от good — well.", "He drives carefully.;She sings well.;I often read.", "She speaks English very ___.", "well;good;goodly"], ["Основы", "Prepositions", "Время: at 5, on Monday, in May. Место: at the door, on the table, in the box.", "at night;on 3 June;in 2025", "The meeting is ___ Friday.", "on;in;at"], ["Времена", "Present simple", "Привычки и факты. С he, she, it добавляется -s. Вопросы и отрицания — через do/does.", "Water boils at 100°C.;He works here.;Do you smoke?", "She ___ coffee every day.", "drinks;drink;is drink"], ["Времена", "Present continuous", "am/is/are + глагол-ing: действие происходит сейчас.", "I am reading.;They are staying with us.", "Look! It ___.", "is raining;rains;rain"], ["Времена", "Past simple", "Завершённое действие в прошлом. Правильные глаголы получают -ed, неправильные нужно учить (go, went).", "I visited Rome in 2019.;Did you see it?", "We ___ a film yesterday.", "watched;have watched;watch"], ["Времена", "Past continuous", "was/were + глагол-ing: действие длилось в определённый момент в прошлом.", "I was sleeping when you called.", "He ___ when the lights went out.", "was cooking;cooked;is cooking"], ["Времена", "Present perfect", "have/has + третья форма: прошлое действие, важное сейчас, опыт или то, что длится (for, since).", "I have lost my key.;She has lived here since May.", "I ___ him since 2020.", "have known;know;am knowing"], ["Времена", "Present perfect continuous", "have/has been + глагол-ing: как долго уже что-то происходит.", "We have been waiting for an hour.", "She ___ all morning.", "has been studying;is studying;studies since"], ["Времена", "Past perfect", "had + третья форма: то, что случилось раньше другого прошлого действия.", "The train had left before we arrived.", "When I got home, they ___.", "had eaten;have eaten;eat"], ["Времена", "Future forms", "will — решение на ходу и прогноз, going to — план, present continuous — договорённость.", "I'll help you.;I'm going to study law.;We're meeting at six.", "The phone is ringing. I ___ it.", "'ll get;am getting to;get"], ["Предложения", "Modal verbs", "После can, may, must, should идёт глагол без to.", "You should rest.;It might snow.;You mustn't park here.", "He can ___ three languages.", "speak;to speak;speaks"], ["Предложения", "Questions", "Порядок: вопросительное слово, вспомогательный глагол, подлежащее, глагол.", "Where do you live?;Who broke it?", "Choose the correct question.", "Why did she leave?;Why she left?;Why did she left?"], ["Предложения", "Gerunds and infinitives", "После enjoy, avoid, finish — глагол-ing; после want, decide, hope — to + глагол. После предлогов — -ing.", "I enjoy swimming.;We decided to go.;good at drawing", "He avoided ___ the question.", "answering;to answer;answer"], ["Предложения", "Conditionals", "Zero: if + present, present. First: if + present, will. Second: if + past, would. Third: if + had done, would have done.", "If I had time, I would travel.;If you had asked, I would have helped.", "If it rains, we ___ at home.", "will stay;would stay;stayed"], ["Предложения", "Passive voice", "be + третья форма: важно действие, а не тот, кто его сделал.", "The bridge was built in 1900.;English is spoken here.", "The letter ___ yesterday.", "was sent;sent;was send"], ["Предложения", "Reported speech", "После said время обычно сдвигается назад: is → was, will → would.", "\"I'm tired.\" She said she was tired.", "\"I will call.\" He said he ___ call.", "would;will have;is going"], ["Предложения", "Relative clauses", "who — о людях, which — о предметах, that — о тех и других, where — о месте, whose — «чей».", "The man who lives next door;the town where I grew up", "The girl ___ bag was stolen is here.", "whose;who's;which"], ["Предложения", "Linking words", "because — потому что, so — поэтому, although и despite — хотя, несмотря на; unless — если не.", "Although it was late, we stayed.;Despite the rain, we walked.", "___ being tired, she finished.", "Despite;Although;Because"]];
+let done=[];try{done=JSON.parse(localStorage.getItem('done'))||[]}catch(e){}
+const m=document.getElementById('m');
+function el(tag,html,parent){const e=document.createElement(tag);e.innerHTML=html;parent.append(e);return e}
+function home(){
+ m.innerHTML=`<h1>Грамматика английского</h1><p>Пройдено ${done.length} из ${D.length}</p><progress max="${D.length}" value="${done.length}" aria-label="Прогресс"></progress>`;
+ let g,grid;
+ D.forEach((d,i)=>{if(d[0]!==g){g=d[0];el('h2',g,m);grid=el('div','',m);grid.className='grid'}
+  const b=el('button',d[1]+(done.includes(d[1])?' ✓':''),grid);if(done.includes(d[1]))b.className='done';b.onclick=()=>lesson(i)});
+}
+function lesson(i){
+ const [,t,r,ex,q,o]=D[i],opts=o.split(';');m.innerHTML='';
+ el('button','Все темы',m).onclick=home;
+ el('h1',t,m);el('p',r,m);el('h3','Примеры',m);el('ul',ex.split(';').map(x=>`<li>${x}</li>`).join(''),m);
+ el('h3','Проверьте себя',m);el('p',q,m);
+ const box=el('div','',m);box.className='ans';const msg=el('p','',m);msg.setAttribute('aria-live','polite');
+ [...opts].sort(()=>Math.random()-.5).forEach(a=>{const b=el('button',a,box);b.onclick=()=>{
+  const ok=a===opts[0];b.className=ok?'right':'wrong';msg.textContent=ok?'Правильно!':'Неверно, попробуйте ещё раз.';
+  if(ok&&!done.includes(t)){done.push(t);try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}}}});
+ el('button','Следующая тема',m).onclick=()=>lesson((i+1)%D.length);
+ scrollTo(0,0);
+}
+home();
+</script></body></html>
